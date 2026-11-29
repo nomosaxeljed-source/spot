@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Booking | Travel Philippines</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f8f3eb;
+            color: #33271f;
+        }
+
+        header {
+            background: #30251d;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header h2 {
+            letter-spacing: 2px;
+            color: #d9b77a;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #d9b77a;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        h1 {
+            color: #805b35;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .product {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #00000012;
+        }
+
+        .product img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .price {
+            color: #805b35;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        button {
+            background: #805b35;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #30251d;
+        }
+
+        .cart {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #eee2d0;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 23px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .checkout {
+            text-align: right;
+            margin-top: 20px;
+        }
+
+        footer {
+            background: #30251d;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>TRAVEL PHILIPPINES</h2>
+
+     <nav>
+            <a href="index.html">HOME</a>
+            <a href="touristspotdestination.html">DESTINATIONS</a>
+            <a href="touristspotabout.html">ABOUT</a>
+            <a href="touristspotcontact.html">CONTACT</a>
+            <a href="touristspotbooking.html">BOOKING</a>
+
+    </nav>
+</header>
+
+<div class="container">
+
+    <h1>Explore Our Tourist Destinations</h1>
+
+    <p style="text-align:center;">
+        Choose your favorite tourist destination and add it
+        to your travel booking cart.
+    </p>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=500"
+                 alt="Boracay Island">
+
+            <h3>Boracay Island</h3>
+
+            <p>Enjoy white sand beaches, crystal-clear waters,
+            and beautiful sunsets.</p>
+
+            <p class="price">₱2,500.00</p>
+
+            <button onclick="addToCart('Boracay Island', 2500)">
+                Book Destination
+            </button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=500"
+                 alt="Chocolate Hills">
+
+            <h3>Chocolate Hills</h3>
+
+            <p>Discover amazing natural hills and breathtaking
+            landscapes in Bohol.</p>
+
+            <p class="price">₱1,800.00</p>
+
+            <button onclick="addToCart('Chocolate Hills', 1800)">
+                Book Destination
+            </button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=500"
+                 alt="El Nido Palawan">
+
+            <h3>El Nido Palawan</h3>
+
+            <p>Explore beautiful lagoons, limestone cliffs,
+            and amazing island views.</p>
+
+            <p class="price">₱3,500.00</p>
+
+            <button onclick="addToCart('El Nido Palawan', 3500)">
+                Book Destination
+            </button>
+        </div>
+
+    </div>
+
+    <div class="cart">
+        <h2>🧳 Your Travel Booking Cart</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Destination</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="cartItems">
+                <tr>
+                    <td colspan="5">Your booking cart is empty.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="total">
+            Total: ₱<span id="total">0.00</span>
+        </div>
+
+        <div class="checkout">
+            <button onclick="clearCart()">Clear Cart</button>
+            <button onclick="checkout()">Confirm Booking</button>
+        </div>
+
+        <p id="message" style="text-align:right;"></p>
+    </div>
+
+</div>
+
+<footer>
+    <p>TRAVEL PHILIPPINES</p>
+    <p>Explore More. Travel More. Create Memories.</p>
+    <p>&copy; 2026 Travel Philippines. All Rights Reserved.</p>
+</footer>
+
+<script>
+    let cart = [];
+
+    function addToCart(name, price) {
+        let item = cart.find(destination =>
+            destination.name === name
+        );
+
+        if (item) {
+            item.quantity++;
+        } else {
+            cart.push({
+                name: name,
+                price: price,
+                quantity: 1
+            });
+        }
+
+        renderCart();
+
+        document.getElementById("message").textContent =
+            name + " added to your booking cart!";
+    }
+
+    function changeQuantity(name, amount) {
+        let item = cart.find(destination =>
+            destination.name === name
+        );
+
+        if (item) {
+            item.quantity += amount;
+
+            if (item.quantity <= 0) {
+                cart = cart.filter(destination =>
+                    destination.name !== name
+                );
+            }
+        }
+
+        renderCart();
+    }
+
+    function removeItem(name) {
+        cart = cart.filter(destination =>
+            destination.name !== name
+        );
+
+        renderCart();
+    }
+
+    function clearCart() {
+        cart = [];
+
+        renderCart();
+
+        document.getElementById("message").textContent =
+            "Your booking cart has been cleared.";
+    }
+
+    function renderCart() {
+        const cartItems = document.getElementById("cartItems");
+        const totalElement = document.getElementById("total");
+
+        cartItems.innerHTML = "";
+
+        let total = 0;
+
+        if (cart.length === 0) {
+            cartItems.innerHTML =
+                '<tr><td colspan="5">Your booking cart is empty.</td></tr>';
+        }
+
+        cart.forEach(item => {
+            let subtotal = item.price * item.quantity;
+
+            total += subtotal;
+
+            cartItems.innerHTML += `
+                <tr>
+                    <td>${item.name}</td>
+                    <td>₱${item.price.toFixed(2)}</td>
+                    <td>
+                        <button onclick="changeQuantity('${item.name}', -1)">−</button>
+
+                        ${item.quantity}
+
+                        <button onclick="changeQuantity('${item.name}', 1)">+</button>
+                    </td>
+                    <td>₱${subtotal.toFixed(2)}</td>
+                    <td>
+                        <button onclick="removeItem('${item.name}')">
+                            Remove
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+
+        totalElement.textContent = total.toFixed(2);
+    }
+
+    function checkout() {
+        if (cart.length === 0) {
+            alert("Your booking cart is empty. Please choose a destination first.");
+            return;
+        }
+
+        let orderDetails = cart.map(item =>
+            item.name + " x " + item.quantity +
+            " = ₱" + (item.price * item.quantity).toFixed(2)
+        ).join("\n");
+
+        let total = cart.reduce(
+            (sum, item) => sum + item.price * item.quantity, 0
+        );
+
+        let confirmed = confirm(
+            "TRAVEL BOOKING SUMMARY\n\n" +
+            orderDetails +
+            "\n\nTotal: ₱" + total.toFixed(2) +
+            "\n\nProceed to contact page to inquire about your booking?"
+        );
+
+        if (confirmed) {
+            window.location.href = "CONTACT.html";
+        }
+    }
+
+    renderCart();
+</script>
+
+</body>
+</html>

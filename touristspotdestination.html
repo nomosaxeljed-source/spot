@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Travel Philippines | Tourist Destinations</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #faf7f2;
+            color: #29221e;
+        }
+
+        /* Navigation */
+        header {
+            background-color: #211a18;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #d9b779;
+            font-size: 25px;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #d9b779;
+        }
+
+        /* Hero section */
+        .hero {
+            background: linear-gradient(
+                120deg,
+                #30211d,
+                #715044
+            );
+            color: white;
+            text-align: center;
+            padding: 75px 20px;
+        }
+
+        .hero h1 {
+            color: #e6c995;
+            font-family: Georgia, serif;
+            font-size: 46px;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .hero a {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 28px;
+            background-color: #d9b779;
+            color: #211a18;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 3px;
+        }
+
+        /* Destinations */
+        .collection {
+            padding: 55px 8%;
+            text-align: center;
+        }
+
+        .collection h2 {
+            font-family: Georgia, serif;
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 35px;
+        }
+
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: white;
+            padding: 18px;
+            border: 1px solid #eee5d8;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 5px;
+            background-color: #eee5d8;
+        }
+
+        .product-card h3 {
+            font-family: Georgia, serif;
+            font-size: 21px;
+            margin: 18px 0 10px;
+        }
+
+        .description {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .price {
+            color: #9b7442;
+            font-size: 19px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .buy-btn {
+            border: none;
+            background-color: #30211d;
+            color: white;
+            padding: 12px 20px;
+            width: 100%;
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 3px;
+        }
+
+        .buy-btn:hover {
+            background-color: #9b7442;
+        }
+
+        .home-btn {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 13px 25px;
+            background-color: #d9b779;
+            color: #211a18;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 3px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #211a18;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        footer span {
+            color: #d9b779;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 750px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .product-container {
+                grid-template-columns: 1fr;
+            }
+
+            .product-card img {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <h2 class="logo">TRAVEL PHILIPPINES</h2>
+
+         <nav>
+            <a href="index.html">HOME</a>
+            <a href="touristspotdestination.html">DESTINATIONS</a>
+            <a href="touristspotabout.html">ABOUT</a>
+            <a href="touristspotcontact.html">CONTACT</a>
+            <a href="touristspotbooking.html">BOOKING</a>
+
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Discover Beautiful Tourist Spots</h1>
+
+        <p>
+            Explore the beauty of the Philippines.<br>
+            Experience amazing beaches, mountains, islands,
+            and unforgettable adventures.
+        </p>
+
+        <a href="#collection">EXPLORE DESTINATIONS</a>
+    </section>
+
+    <!-- Tourist Destinations -->
+    <section class="collection" id="collection">
+
+        <h2>Our Tourist Destinations</h2>
+
+        <p class="subtitle">
+            Discover amazing places and plan your next adventure.
+        </p>
+
+        <div class="product-container">
+
+            <div class="product-card">
+                <img
+                    src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=600&q=80"
+                    alt="Boracay Island">
+
+                <h3>Boracay Island</h3>
+
+                <p class="description">
+                    Enjoy beautiful white sand beaches,
+                    crystal-clear waters, and breathtaking sunsets
+                    in one of the Philippines' famous islands.
+                </p>
+
+                <p class="price">₱2,500.00</p>
+
+                <button class="buy-btn"
+                    onclick="bookDestination('Boracay Island', 2500)">
+                    BOOK NOW
+                </button>
+            </div>
+
+            <div class="product-card">
+                <img
+                    src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&q=80"
+                    alt="Chocolate Hills">
+
+                <h3>Chocolate Hills</h3>
+
+                <p class="description">
+                    Visit the amazing natural hills of Bohol
+                    and experience one of the country's
+                    most beautiful natural attractions.
+                </p>
+
+                <p class="price">₱1,800.00</p>
+
+                <button class="buy-btn"
+                    onclick="bookDestination('Chocolate Hills', 1800)">
+                    BOOK NOW
+                </button>
+            </div>
+
+            <div class="product-card">
+                <img
+                    src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=600&q=80"
+                    alt="El Nido Palawan">
+
+                <h3>El Nido Palawan</h3>
+
+                <p class="description">
+                    Explore stunning lagoons, beautiful beaches,
+                    limestone cliffs, and amazing island scenery
+                    in Palawan.
+                </p>
+
+                <p class="price">₱3,500.00</p>
+
+                <button class="buy-btn"
+                    onclick="bookDestination('El Nido Palawan', 3500)">
+                    BOOK NOW
+                </button>
+            </div>
+
+        </div>
+
+        <a href="index.html" class="home-btn">
+            ← BACK TO HOME
+        </a>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 <span>TRAVEL PHILIPPINES</span> | Explore More, Travel More.</p>
+    </footer>
+
+    <script>
+        function bookDestination(name, price) {
+
+            let confirmed = confirm(
+                "Thank you for choosing " + name +
+                "!\n\nSample Package Price: ₱" +
+                price.toLocaleString("en-PH", {
+                    minimumFractionDigits: 2
+                }) +
+                "\n\nProceed to the booking cart?"
+            );
+
+            if (confirmed) {
+
+                window.location.href =
+                    "CART.html?destination=" +
+                    encodeURIComponent(name) +
+                    "&price=" + price;
+
+            }
+        }
+    </script>
+
+</body>
+</html>
